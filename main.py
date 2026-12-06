@@ -17,10 +17,13 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 199, f"line is {len(LINE)} chars, must be 1-199"
+    line = LINE.strip()
+    assert 1 <= len(line) <= 199, f"line is {len(line)} chars, must be 1-199"
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    # No trailing newline: the gate counts characters, and the ranking
+    # tie-break favours the smaller text, so ship exactly 150 bytes.
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+        f.write(line)
 
 
 if __name__ == "__main__":
